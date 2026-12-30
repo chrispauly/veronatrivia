@@ -26,11 +26,11 @@ h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 4px;font-weight:80
 .sheet{background:#fff;color:#250b17;border-radius:4px;padding:18px 20px 10px;box-shadow:0 6px 0 #0003}
 .sheet h2{margin:0 0 4px;font-size:20px}
 .ans{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) auto;gap:4px 14px;align-items:end;border-bottom:2px solid #c9d3ea;padding:9px 0 5px}
-.ans:last-child{border:0}.ans span{color:#5b3848;font-size:15px}
+.ans:last-child{border:0}.ans a{color:#5b3848;font-size:15px}
 .ans b{font:700 clamp(21px,3.4vw,29px)/1.15 Kalam,cursive;color:#1b3fa8;overflow-wrap:anywhere}
 .ans i{font-style:normal;color:#6d4a59}
 .ans button{min-height:44px;padding:0 14px;border:1px solid #cbb3bd;border-radius:8px;background:#fff;color:#250b17;cursor:pointer}
-@media(max-width:560px){.ans{grid-template-columns:minmax(0,1fr) auto}.ans span{grid-column:1/-1}}
+@media(max-width:560px){.ans{grid-template-columns:minmax(0,1fr) auto}.ans a{grid-column:1/-1}}
 </style>
 <header class="band top"><div class="in">
 <h1 id="ttl">Trivia near Verona</h1><div class="st"><p id="sub">Loading tonight’s shows…</p><button id="again" type="button">Check again</button></div>
@@ -81,7 +81,7 @@ function draw(){
  $('days').innerHTML=keys.map(k=>`<button data-k="${esc(k)}" aria-pressed="${k==sel}">${k==t?'Today':esc(nice(k,{weekday:'short',month:'short',day:'numeric'}))}</button>`).join('');
  $('sub').textContent=nice(sel,{weekday:'long',month:'long',day:'numeric'})+(at?' · checked '+new Date(at).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'');
  $('ans').innerHTML=Object.entries(CO).map(([k,v])=>{const a=doc?.answers?.[k];
-  return`<div class="ans"><span>${v[0]}</span>${a?`<b>${esc(a)}</b><button data-c="${esc(a)}">Copy</button>`:`<i>${!ready?'Loading…':broken?'Couldn’t check':k=='quizmaster'?'None found on their site':/free answers/.test(P[k]||'')?'Couldn’t check':sel>t?'Not posted yet':'None posted for today'}</i>`}</div>`}).join('');
+  return`<div class="ans"><a href="${v[1]}" target="_blank" rel="noopener">${v[0]}</a>${a?`<b>${esc(a)}</b><button data-c="${esc(a)}">Copy</button>`:`<i>${!ready?'Loading…':broken?'Couldn’t check':k=='quizmaster'?'None found on their site':/free answers/.test(P[k]||'')?'Couldn’t check':sel>t?'Not posted yet':'None posted for today'}</i>`}</div>`}).join('');
  const bad=Object.keys(P).filter(k=>CO[k]);
  $('msg').innerHTML=broken?'The trivia sites couldn’t be checked just now. '+(at?'This is the last list that loaded.':'Try “Check again” in a minute.'):bad.map(k=>`Couldn’t check ${CO[k][0]}: ${esc(P[k])}. <a href="${CO[k][1]}" target="_blank" rel="noopener">See their site</a>`).join('<br>');
  $('msg').hidden=!(broken||bad.length);
